@@ -128,6 +128,12 @@
       color: var(--brand-blue);
     }
 
+    :focus-visible {
+      outline: 2px solid var(--brand-blue);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
     .github-btn {
       display: inline-flex;
       align-items: center;
@@ -138,7 +144,7 @@
       border-radius: var(--radius-md);
       font-size: 0.875rem;
       font-weight: 600;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .github-btn:hover {
@@ -146,6 +152,88 @@
       background-color: #1e293b;
       transform: translateY(-1px);
       box-shadow: var(--shadow-sm);
+    }
+
+    .github-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1002;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 0;
+      top: 0;
+    }
+
+    .nav-toggle {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .nav-toggle-bar {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background-color: var(--text-main);
+      border-radius: 1px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.5rem 1.5rem 1rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        display: block;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      nav a:last-child {
+        border-bottom: none;
+      }
     }
 
     /* Main Container Layout */
@@ -176,6 +264,12 @@
       margin-bottom: 1.5rem;
     }
 
+    .hero-badge.success {
+      background-color: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
     .hero h1 {
       font-size: 3rem;
       font-weight: 800;
@@ -187,9 +281,7 @@
     }
 
     .hero h1 span {
-      background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-sky) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--brand-blue);
     }
 
     .hero p {
@@ -209,6 +301,7 @@
       max-width: 540px;
       margin: 0 auto 2.5rem auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       box-shadow: var(--shadow-md);
@@ -219,6 +312,7 @@
     .cli-text {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.6rem;
       color: var(--text-main);
     }
@@ -241,7 +335,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       font-family: var(--font-sans);
     }
 
@@ -316,7 +410,62 @@
       gap: 1rem;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2rem;
+      margin-bottom: 0;
+    }
+
+    .skills-controls > search {
+      flex: 1;
+      min-width: 280px;
+      max-width: 420px;
+    }
+
+    .result-count {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .result-count:empty {
+      display: none;
+    }
+
+    .no-results {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .no-results-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .no-results-hint {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-clear {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-clear:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
     }
 
     .search-box {
@@ -335,13 +484,15 @@
       font-size: 0.9375rem;
       color: var(--text-main);
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
       font-family: var(--font-sans);
     }
 
     .search-input:focus {
       border-color: var(--brand-blue);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      outline: 2px solid var(--brand-blue);
+      outline-offset: 2px;
     }
 
     .search-icon {
@@ -368,7 +519,7 @@
       font-size: 0.84375rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .filter-pill:hover {
@@ -387,6 +538,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
       gap: 1.5rem;
+      margin-top: 2rem;
     }
 
     .skill-card {
@@ -398,7 +550,7 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-sm);
-      transition: all 0.25 ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
       position: relative;
       overflow: hidden;
     }
@@ -549,10 +701,38 @@
     }
 
     /* Architecture & How Discovery Works Section */
+    .how-it-works-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .how-it-works-desc {
+      color: var(--text-muted);
+      font-size: 1.0625rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .how-it-works-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .how-it-works-list li {
+      display: flex;
+      gap: 0.75rem;
+    }
+
     .architecture-section {
       background-color: #ffffff;
       border-top: 1px solid var(--border-color);
       border-bottom: 1px solid var(--border-color);
+      margin: 3rem -1.5rem;
+      padding: 4rem 1.5rem;
     }
 
     .grid-2col {
@@ -634,7 +814,7 @@
       color: var(--text-muted);
       cursor: pointer;
       border-bottom: 2px solid transparent;
-      transition: all 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease;
       font-family: var(--font-mono);
     }
 
@@ -642,13 +822,12 @@
       color: var(--brand-blue);
     }
 
-    .cli-tab-btn.active {
+    .cli-tab-btn[aria-selected="true"] {
       color: var(--brand-blue);
       border-bottom-color: var(--brand-blue);
     }
 
     .cli-tab-content {
-      display: none;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
@@ -656,8 +835,8 @@
       box-shadow: var(--shadow-md);
     }
 
-    .cli-tab-content.active {
-      display: block;
+    .cli-tab-content[hidden] {
+      display: none;
     }
 
     .tab-desc {
@@ -791,6 +970,21 @@
       color: var(--text-light);
     }
 
+
+      .skill-card:hover,
+      .github-btn:hover {
+        transform: none;
+      }
+
+      .toast {
+        transition: opacity 0.2s ease;
+      }
+
+      #toast.show {
+        transform: none;
+      }
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -805,7 +999,7 @@
       box-shadow: var(--shadow-lg);
       transform: translateY(100px);
       opacity: 0;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 1000;
       display: flex;
       align-items: center;
@@ -816,9 +1010,21 @@
       transform: translateY(0);
       opacity: 1;
     }
+      @media (prefers-reduced-motion: reduce) {
+      .skill-card,
+      .github-btn,
+      .copy-btn,
+      .btn-clear,
+      .filter-pill,
+      .toast {
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      }
+
   </style>
 </head>
 <body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
   <!-- Navigation -->
   <header>
@@ -828,7 +1034,7 @@
         COGNIVYN
         <span class="brand-sub">The Infrasys Meridian</span>
       </a>
-      <nav>
+      <nav id="primary-navigation">
         <a href="#skills">Skills Catalog</a>
         <a href="#cli">CLI Quickstart</a>
         <a href="#architecture">Architecture</a>
@@ -838,10 +1044,15 @@
           GitHub Repo
         </a>
       </nav>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-badge">
@@ -856,7 +1067,7 @@
           <span class="cli-prompt">$</span>
           <span>./agent-skills init &amp;&amp; ./agent-skills add git-clean</span>
         </div>
-        <button class="copy-btn" onclick="copyToClipboard('./agent-skills init && ./agent-skills add git-clean', this)">
+        <button class="copy-btn" data-command="./agent-skills init && ./agent-skills add git-clean">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           Copy
         </button>
@@ -864,7 +1075,7 @@
 
       <div class="hero-stats">
         <div class="stat-card">
-          <div class="stat-number">4</div>
+          <div class="stat-number" id="statSkills">4</div>
           <div class="stat-label">Production Skills</div>
         </div>
         <div class="stat-card">
@@ -882,28 +1093,32 @@
     <section id="skills">
       <div class="section-header">
         <h2>Available Agent Skills</h2>
-        <p>Self-contained directories featuring `SKILL.md` workflows that AI agents discover dynamically.</p>
+        <p>Self-contained directories featuring <code>SKILL.md</code> workflows that AI agents discover dynamically.</p>
       </div>
 
       <div class="skills-controls">
-        <div class="search-box">
+        <search>
+          <div class="search-box">
           <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search skills by name, tag, or requirement..." onkeyup="filterSkills()">
-        </div>
+          <input type="text" id="searchInput" class="search-input" aria-label="Search agent skills" placeholder="Search skills by name, tag, or requirement...">
+          </div>
+        </search>
         <div class="filter-pills">
-          <button class="filter-pill active" onclick="setCategory('all', this)">All Skills</button>
-          <button class="filter-pill" onclick="setCategory('infrastructure', this)">Infrastructure</button>
-          <button class="filter-pill" onclick="setCategory('environment', this)">Environment</button>
-          <button class="filter-pill" onclick="setCategory('github', this)">GitHub</button>
-          <button class="filter-pill" onclick="setCategory('git', this)">Git Workflow</button>
-          <button class="filter-pill" onclick="setCategory('testing', this)">Testing</button>
-          <button class="filter-pill" onclick="setCategory('windows', this)">Windows</button>
+          <button class="filter-pill active" data-category="all" aria-pressed="true">All Skills</button>
+          <button class="filter-pill" data-category="infrastructure" aria-pressed="false">Infrastructure</button>
+          <button class="filter-pill" data-category="environment" aria-pressed="false">Environment</button>
+          <button class="filter-pill" data-category="github" aria-pressed="false">GitHub</button>
+          <button class="filter-pill" data-category="git" aria-pressed="false">Git Workflow</button>
+          <button class="filter-pill" data-category="testing" aria-pressed="false">Testing</button>
+          <button class="filter-pill" data-category="windows" aria-pressed="false">Windows</button>
         </div>
       </div>
 
+      <p id="resultCount" class="result-count"></p>
+
       <div class="skills-grid" id="skillsGrid">
         <!-- Skill 1 -->
-        <article class="skill-card" data-category="infrastructure" data-search="bun dokploy infisical docker compose traefik deployment">
+        <article class="skill-card" id="skill-bun-dokploy-infisical" data-category="infrastructure" data-search="bun dokploy infisical docker compose traefik deployment">
           <div>
             <div class="skill-card-header">
               <div class="skill-title-group">
@@ -921,14 +1136,14 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add bun-dokploy-infisical</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add bun-dokploy-infisical', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add bun-dokploy-infisical">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/bun-dokploy-infisical/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
         </article>
 
         <!-- Skill 2 -->
-        <article class="skill-card" data-category="environment" data-search="env sync infisical audit secrets drift .env.example">
+        <article class="skill-card" id="skill-env-sync-infisical" data-category="environment" data-search="env sync infisical audit secrets drift .env.example">
           <div>
             <div class="skill-card-header">
               <div class="skill-title-group">
@@ -946,14 +1161,14 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add env-sync-infisical</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add env-sync-infisical', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add env-sync-infisical">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/env-sync-infisical/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
         </article>
 
         <!-- Skill 3 -->
-        <article class="skill-card" data-category="github" data-search="gh issue create github cli markdown plan checklist">
+        <article class="skill-card" id="skill-gh-issue-create" data-category="github" data-search="gh issue create github cli markdown plan checklist">
           <div>
             <div class="skill-card-header">
               <div class="skill-title-group">
@@ -971,14 +1186,14 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add gh-issue-create</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add gh-issue-create', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add gh-issue-create">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/gh-issue-create/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
         </article>
 
         <!-- Skill 4 -->
-        <article class="skill-card" data-category="git" data-search="git clean main origin sync synchronize safe rebase">
+        <article class="skill-card" id="skill-git-clean" data-category="git" data-search="git clean main origin sync synchronize safe rebase">
           <div>
             <div class="skill-card-header">
               <div class="skill-title-group">
@@ -996,7 +1211,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add git-clean</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add git-clean', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add git-clean">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/git-clean/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1021,7 +1236,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add gh-next-issue</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add gh-next-issue', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add gh-next-issue">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/gh-next-issue/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1046,7 +1261,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add gh-epic-issue</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add gh-epic-issue', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add gh-epic-issue">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/gh-epic-issue/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1071,7 +1286,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add gh-project</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add gh-project', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add gh-project">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/gh-project/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1096,7 +1311,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add gh-task-complete</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add gh-task-complete', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add gh-task-complete">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/gh-task-complete/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1121,7 +1336,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add ci-fast</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add ci-fast', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add ci-fast">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/ci-fast/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1146,7 +1361,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add git-clean-local</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add git-clean-local', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add git-clean-local">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/git-clean-local/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1171,7 +1386,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add journey-capture</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add journey-capture', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add journey-capture">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/journey-capture/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1196,7 +1411,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add use-bun-apis</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add use-bun-apis', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add use-bun-apis">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/use-bun-apis/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1221,7 +1436,7 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add pc-lean-and-trim</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add pc-lean-and-trim', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add pc-lean-and-trim">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/pc-lean-and-trim/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
@@ -1246,36 +1461,42 @@
           <div class="skill-footer">
             <span class="cmd-preview">./agent-skills add win-disk-diagnostics</span>
             <div class="card-links">
-              <button class="copy-btn" onclick="copyToClipboard('./agent-skills add win-disk-diagnostics', this)">Copy</button>
+              <button class="copy-btn" data-command="./agent-skills add win-disk-diagnostics">Copy</button>
               <a href="https://github.com/Cognivyn/agent-skills/tree/main/docs/skills/win-disk-diagnostics/README.md" class="card-link" target="_blank">Docs &rarr;</a>
             </div>
           </div>
         </article>
       </div>
+
+        <div id="noResults" class="no-results">
+          <p class="no-results-title">No skills found</p>
+          <p class="no-results-hint">Try a different search term or pick another category.</p>
+          <button type="button" class="btn-clear" id="clearFiltersBtn">Clear search &amp; filters</button>
+        </div>
     </section>
 
     <!-- Architecture & Discovery Contract -->
-    <section id="architecture" class="architecture-section" style="margin: 3rem -1.5rem; padding: 4rem 1.5rem;">
+    <section id="architecture" class="architecture-section">
       <div class="container">
         <div class="grid-2col">
           <div>
-            <div class="hero-badge" style="background-color: #f0fdf4; border-color: #bbf7d0; color: #15803d;">
+            <div class="hero-badge success">
               Discovery Contract Architecture
             </div>
-            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">How Agent Discovery Works</h2>
-            <p style="color: var(--text-muted); font-size: 1.0625rem; margin-bottom: 1.5rem;">
+            <h2 class="how-it-works-title">How Agent Discovery Works</h2>
+            <p class="how-it-works-desc">
               Agent clients (such as Kilo or Claude Code) scan configured skills directories for folders containing a valid <code>SKILL.md</code>.
             </p>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.9375rem; color: var(--text-muted);">
-              <li style="display: flex; gap: 0.75rem;">
+            <ul class="how-it-works-list">
+              <li>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 <span><strong>YAML Frontmatter Trigger:</strong> The <code>name</code> and <code>description</code> declare exactly when an agent invokes the skill.</span>
               </li>
-              <li style="display: flex; gap: 0.75rem;">
+              <li>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 <span><strong>Self-Contained Isolation:</strong> Package assets like scripts or templates stay inside top-level skill folders.</span>
               </li>
-              <li style="display: flex; gap: 0.75rem;">
+              <li>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 <span><strong>Zero External Dependencies:</strong> Built with Python standard library only for max portability across environments.</span>
               </li>
@@ -1317,51 +1538,51 @@
         <p>Manage agent skills with the lightweight Python standard library CLI tool.</p>
       </div>
 
-      <div class="cli-tabs-nav">
-        <button class="cli-tab-btn active" onclick="switchTab('init', this)">init</button>
-        <button class="cli-tab-btn" onclick="switchTab('list', this)">list</button>
-        <button class="cli-tab-btn" onclick="switchTab('validate', this)">validate</button>
-        <button class="cli-tab-btn" onclick="switchTab('add', this)">add</button>
-        <button class="cli-tab-btn" onclick="switchTab('remove', this)">remove</button>
+      <div class="cli-tabs-nav" role="tablist" id="cliTabList" aria-label="CLI commands">
+        <button type="button" class="cli-tab-btn active" role="tab" id="tab-init-label" aria-selected="true" data-tab="init">init</button>
+        <button type="button" class="cli-tab-btn" role="tab" id="tab-list-label" aria-selected="false" data-tab="list">list</button>
+        <button type="button" class="cli-tab-btn" role="tab" id="tab-validate-label" aria-selected="false" data-tab="validate">validate</button>
+        <button type="button" class="cli-tab-btn" role="tab" id="tab-add-label" aria-selected="false" data-tab="add">add</button>
+        <button type="button" class="cli-tab-btn" role="tab" id="tab-remove-label" aria-selected="false" data-tab="remove">remove</button>
       </div>
 
-      <div id="tab-init" class="cli-tab-content active">
+      <div id="tab-init" class="cli-tab-content" role="tabpanel" aria-labelledby="tab-init-label">
         <p class="tab-desc">Initializes local workspace config and creates the target skills directory (defaults to <code>$HOME/.agents/skills</code>).</p>
         <div class="tab-code">
           <span>$ ./agent-skills init</span>
-          <button class="copy-btn" onclick="copyToClipboard('./agent-skills init', this)">Copy</button>
+          <button class="copy-btn" data-command="./agent-skills init">Copy</button>
         </div>
       </div>
 
-      <div id="tab-list" class="cli-tab-content">
+      <div id="tab-list" class="cli-tab-content" hidden role="tabpanel" aria-labelledby="tab-list-label">
         <p class="tab-desc">Lists repository skills and labels each local skill as <code>available</code> or <code>added</code> alongside tracking remote branch status.</p>
         <div class="tab-code">
           <span>$ ./agent-skills list</span>
-          <button class="copy-btn" onclick="copyToClipboard('./agent-skills list', this)">Copy</button>
+          <button class="copy-btn" data-command="./agent-skills list">Copy</button>
         </div>
       </div>
 
-      <div id="tab-validate" class="cli-tab-content">
+      <div id="tab-validate" class="cli-tab-content" hidden role="tabpanel" aria-labelledby="tab-validate-label">
         <p class="tab-desc">Verifies YAML frontmatter, validates skill folder name parity, and detects missing dependencies or circular dependency chains.</p>
         <div class="tab-code">
           <span>$ ./agent-skills validate</span>
-          <button class="copy-btn" onclick="copyToClipboard('./agent-skills validate', this)">Copy</button>
+          <button class="copy-btn" data-command="./agent-skills validate">Copy</button>
         </div>
       </div>
 
-      <div id="tab-add" class="cli-tab-content">
+      <div id="tab-add" class="cli-tab-content" hidden role="tabpanel" aria-labelledby="tab-add-label">
         <p class="tab-desc">Validates and copies (or symlinks with <code>--link</code>) skills directly into your agent client's skills directory.</p>
         <div class="tab-code">
           <span>$ ./agent-skills add git-clean gh-issue-create --link</span>
-          <button class="copy-btn" onclick="copyToClipboard('./agent-skills add git-clean gh-issue-create --link', this)">Copy</button>
+          <button class="copy-btn" data-command="./agent-skills add git-clean gh-issue-create --link">Copy</button>
         </div>
       </div>
 
-      <div id="tab-remove" class="cli-tab-content">
+      <div id="tab-remove" class="cli-tab-content" hidden role="tabpanel" aria-labelledby="tab-remove-label">
         <p class="tab-desc">Safely removes manifest-managed skills without touching unmanaged external skill directories.</p>
         <div class="tab-code">
           <span>$ ./agent-skills remove git-clean</span>
-          <button class="copy-btn" onclick="copyToClipboard('./agent-skills remove git-clean', this)">Copy</button>
+          <button class="copy-btn" data-command="./agent-skills remove git-clean">Copy</button>
         </div>
       </div>
     </section>
@@ -1412,10 +1633,10 @@
         <div class="footer-col">
           <h5>Agent Skills</h5>
           <ul>
-            <li><a href="#skills">bun-dokploy-infisical</a></li>
-            <li><a href="#skills">env-sync-infisical</a></li>
-            <li><a href="#skills">gh-issue-create</a></li>
-            <li><a href="#skills">git-clean</a></li>
+            <li><a href="#skill-bun-dokploy-infisical">bun-dokploy-infisical</a></li>
+            <li><a href="#skill-env-sync-infisical">env-sync-infisical</a></li>
+            <li><a href="#skill-gh-issue-create">gh-issue-create</a></li>
+            <li><a href="#skill-git-clean">git-clean</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1444,7 +1665,7 @@
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast">
+  <div id="toast" class="toast" role="status" aria-live="polite">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
     <span id="toastMsg">Command copied to clipboard!</span>
   </div>
@@ -1479,19 +1700,41 @@
       }, 2500);
     }
 
+    // Copy-to-clipboard via delegated click listener (no inline handlers)
+    document.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) {
+        copyToClipboard(copyBtn.getAttribute('data-command'), copyBtn);
+      }
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
+
     // Filter skills by search and category
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', filterSkills);
+
     let currentCategory = 'all';
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => setCategory(pill.getAttribute('data-category'), pill));
+    });
 
     function setCategory(category, btn) {
       currentCategory = category;
-      document.querySelectorAll('.filter-pill').forEach(pill => pill.classList.remove('active'));
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.classList.remove('active');
+        pill.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       filterSkills();
     }
 
     function filterSkills() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
       const cards = document.querySelectorAll('.skill-card');
+      const visible = [];
 
       cards.forEach(card => {
         const category = card.getAttribute('data-category');
@@ -1502,20 +1745,80 @@
         const matchesSearch = textContent.includes(query) || searchData.includes(query);
 
         if (matchesCategory && matchesSearch) {
-          card.style.display = 'flex';
+          card.style.display = '';
+          visible.push(card);
         } else {
           card.style.display = 'none';
         }
       });
+
+      const noResults = document.getElementById('noResults');
+      const resultCount = document.getElementById('resultCount');
+
+      if (visible.length === 0) {
+        cards.forEach(card => { card.style.display = 'none'; });
+        if (noResults) noResults.style.display = 'flex';
+        if (resultCount) resultCount.textContent = 'No skills found';
+      } else {
+        if (noResults) noResults.style.display = 'none';
+        if (resultCount) resultCount.textContent = 'Showing ' + visible.length + ' of ' + cards.length + ' skills';
+      }
     }
+
+    function clearFilters() {
+      const searchInput = document.getElementById('searchInput');
+      const allPill = document.querySelector('.filter-pill');
+      currentCategory = 'all';
+      if (searchInput) searchInput.value = '';
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.classList.remove('active');
+        pill.setAttribute('aria-pressed', 'false');
+      });
+      if (allPill) {
+        allPill.classList.add('active');
+        allPill.setAttribute('aria-pressed', 'true');
+      }
+      filterSkills();
+    }
+
+    // Mobile navigation toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('primary-navigation');
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!isOpen));
+        navMenu.classList.toggle('open', !isOpen);
+      });
+    }
+    document.querySelectorAll('#primary-navigation a').forEach(a => {
+      a.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navMenu.classList.remove('open');
+      });
+    });
+
+    // Initialize ARIA state for the default filter pill and keep hero stats in sync with the catalog
+    const initialPill = document.querySelector('.filter-pill');
+    if (initialPill) initialPill.setAttribute('aria-pressed', 'true');
+    const statSkills = document.getElementById('statSkills');
+    const skillCards = document.querySelectorAll('.skill-card');
+    if (statSkills) statSkills.textContent = skillCards.length;
+
+    document.querySelectorAll('.cli-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'), btn));
+    });
 
     // CLI Tab switching
     function switchTab(tabId, btn) {
-      document.querySelectorAll('.cli-tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.cli-tab-content').forEach(c => c.classList.remove('active'));
-
+      document.querySelectorAll('.cli-tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.cli-tab-content').forEach(c => c.setAttribute('hidden', ''));
       btn.classList.add('active');
-      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + tabId).removeAttribute('hidden');
     }
   </script>
 </body>
