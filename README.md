@@ -7,6 +7,7 @@ Open-source, task-focused skills for agent clients such as [Kilo](https://kilo.a
 | Skill | Use it when you want to… | Main requirements | Documentation |
 | --- | --- | --- | --- |
 | [`bun-dokploy-infisical`](./bun-dokploy-infisical/) | Generate Bun monorepo Dockerfile and Compose deployment assets for Dokploy, Traefik, and Infisical runtime secret injection | Bun monorepo, Docker Compose, Dokploy, Traefik, and an Infisical Universal Auth machine identity | [Overview](./docs/skills/bun-dokploy-infisical/README.md) · [`SKILL.md`](./bun-dokploy-infisical/SKILL.md) |
+| [`bun-turbo-perf`](./bun-turbo-perf/) | Diagnose and speed up a Bun + Turborepo + TypeScript monorepo — cache hit rate, typecheck (TypeScript 7 / tsrs / Vite+), CI, and Docker | Bun workspaces, Turborepo 2.x, TypeScript; Python 3 for the audit/benchmark scripts | [Overview](./docs/skills/bun-turbo-perf/README.md) · [`SKILL.md`](./bun-turbo-perf/SKILL.md) |
 | [`ci-fast`](./ci-fast/) | Accelerate repository CI pipelines to sub-minute turnaround with strict time budgets, timing-based test sharding, and PR test selection | GitHub CLI (`gh`), Bun runtime, Git | [Overview](./docs/skills/ci-fast/README.md) · [`SKILL.md`](./ci-fast/SKILL.md) |
 | [`env-sync-infisical`](./env-sync-infisical/) | Audit a monorepo .env.example files against env-var usage and Infisical secrets, then report gaps and drift across environments | Infisical CLI with an active login session | [Overview](./docs/skills/env-sync-infisical/README.md) · [`SKILL.md`](./env-sync-infisical/SKILL.md) |
 | [`gh-epic-issue`](./gh-epic-issue/) | Create an epic GitHub issue with child issues, linked as native sub-issues or via a task-list fallback | GitHub CLI (`gh`) installed and authenticated | [Overview](./docs/skills/gh-epic-issue/README.md) · [`SKILL.md`](./gh-epic-issue/SKILL.md) |
@@ -40,6 +41,7 @@ Skills and slash commands are separate registries, so a `SKILL.md` alone never a
 | Command | Loads | Requires |
 | --- | --- | --- |
 | `/ci-fast` | `ci-fast` | GitHub CLI (`gh`), Bun, Git |
+| `/bun-turbo-perf` | `bun-turbo-perf` | Bun workspaces, Turborepo, TypeScript, Python 3 |
 | `/git-clean` | `git-clean` | Git with an `origin` remote |
 | `/git-clean-local` | `git-clean-local` | Git |
 | `/gh-issue-create <title>` | `gh-issue-create` | `gh` installed and authenticated |
